@@ -31,9 +31,11 @@ try:
     t_start = time.time()
 
     test_payload = bytes((i & 0xFF) for i in range(PAYLOAD_SIZE))
-
+    
+    waits = 0
     for _ in range(total_packets):
-        while GPIO.input(BUF_READY_PIN) == GPIO.LOW:
+          while GPIO.input(BUF_READY_PIN) == GPIO.LOW:
+            waits += 1
             time.sleep(0.0001)
 
         pkt = build_packet(seq, test_payload)
@@ -43,6 +45,7 @@ try:
     elapsed = time.time() - t_start
     kbps = (total_packets * PAYLOAD_SIZE * 8) / (elapsed * 1000)
     print(f"Done! Sent {total_packets} packets in {elapsed:.2f}s ({kbps:.1f} kbps sustained)")
+    print("PD13 wait loops:", waits)
 
 finally:
     spi.close()
