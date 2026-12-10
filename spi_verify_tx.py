@@ -28,13 +28,13 @@ try:
     print("Streaming 1,000 test packets (508 KB) over SPI to STM32...")
     seq = 0
     total_packets = 1000
+    waits = 0
     t_start = time.time()
 
     test_payload = bytes((i & 0xFF) for i in range(PAYLOAD_SIZE))
-    
-    waits = 0
+
     for _ in range(total_packets):
-          while GPIO.input(BUF_READY_PIN) == GPIO.LOW:
+        while GPIO.input(BUF_READY_PIN) == GPIO.LOW:
             waits += 1
             time.sleep(0.0001)
 
